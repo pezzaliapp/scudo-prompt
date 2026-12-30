@@ -142,11 +142,9 @@
   pf.addEventListener('input', renderPrompt); pf.addEventListener('submit', e => e.preventDefault());
 
   /* ---------- Il caso ---------- */
-  const BOOKS = [
-    ['I corti di Luc Morel (n. 1)', 'https://www.amazon.it/Quarto-Attore-ebook/dp/B0FMV43FVX'], ['Claire (n. 2)', 'https://www.amazon.it/Quarto-Attore-ebook/dp/B0HRRDSWBX'],
-    ['Traboule (n. 3)', 'https://www.amazon.it/Quarto-Attore-ebook/dp/B0HS2LTTGP'], ['Basso (n. 4)', 'https://www.amazon.it/dp/B0HSKRXYY6'], ['Bastion (n. 5)', 'https://www.amazon.it/dp/B0HSKWMZ5J'],
-    ['Tutti i libri del Quarto Attore', 'https://www.amazon.it/stores/Il-Quarto-Attore/author/B0FL167MHF']
-  ];
+  const A = 'https://www.amazon.it/dp/';
+  const NOIR = [['I corti di Luc Morel (n. 1)', A + 'B0FMV43FVX'], ['Claire (n. 2)', A + 'B0HRRDSWBX'], ['Traboule (n. 3)', A + 'B0HS2LTTGP'], ['Basso (n. 4)', A + 'B0HSKRXYY6'], ['Bastion (n. 5)', A + 'B0HSKWMZ5J'], ['Frammento (n. 6)', A + 'B0H53HTD7Y'], ['Codone (n. 7)', A + 'B0HV1GPR12']];
+  const TECH = [['Claude: il corso completo', A + 'B0GX311P62'], ['Agenti. Dalla chat all’azione (si legge gratis online)', 'https://www.alessandropezzali.it/agenti/'], ['Il frigorifero che attacca', A + 'B0HQYCZRQL'], ['Tutte le pubblicazioni', 'https://www.alessandropezzali.it/#pubblicazioni']];
   function step(n) {
     [...$('#clues').children].forEach((li, i) => { li.className = i < n ? 'done' : i === n ? 'on' : ''; if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
     const c = $('#case'); c.textContent = ''; [clue1, clue2, clue3, end][n](c);
@@ -187,8 +185,10 @@
   function end(c) {
     c.append(el('h2', '', 'Caso chiuso'), el('p', '', 'Tre difese insieme valgono più di una: controllare il testo, separare il materiale dalle istruzioni, tenere una persona alla fine.'));
     const t = el('div', 'thanks'); t.append(el('p', '', 'Se hai letto uno dei miei libri, mi hai dato tempo e fiducia. Questa app è il mio modo di ricambiare.'), el('p', '', 'Se invece ci incontriamo qui per la prima volta, benvenuto. Usala, regalala, migliorala.'), el('p', '', 'Alessandro Pezzali')); c.append(t);
-    c.append(el('h2', '', 'Le altre indagini di Luc Morel')); const u = el('ul', 'books');
-    BOOKS.forEach(([n, h]) => { const a = el('a', '', n); a.href = h; a.rel = 'noopener'; a.target = '_blank'; const li = el('li'); li.append(a); u.append(li); }); c.append(u);
+    [['Le altre indagini di Luc Morel', NOIR], ['Per capire l’IA e la sicurezza', TECH]].forEach(([title, list]) => {
+      c.append(el('h2', '', title)); const u = el('ul', 'books');
+      list.forEach(([n, h]) => { const a = el('a', '', n); a.href = h; a.rel = 'noopener'; a.target = '_blank'; const li = el('li'); li.append(a); u.append(li); }); c.append(u);
+    });
     const b = el('button', 'alt', 'Rigioca'); b.onclick = () => step(0); c.append(b);
   }
 

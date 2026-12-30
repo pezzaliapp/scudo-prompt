@@ -1,5 +1,5 @@
 /* Cambia VERSION a ogni pubblicazione. */
-const PREFIX = 'scudo-prompt-', VERSION = PREFIX + '1.0.0';
+const PREFIX = 'scudo-prompt-', VERSION = PREFIX + '1.0.1';
 const FILES = ['./', 'index.html', 'css/style.css', 'js/engine.js', 'js/app.js', 'manifest.webmanifest', 'fonts/archivo.woff2', 'fonts/plex-mono-400.woff2', 'fonts/plex-mono-600.woff2', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 // Sullo stesso dominio vivono altre app: si toccano solo le cache di Scudo Prompt.
