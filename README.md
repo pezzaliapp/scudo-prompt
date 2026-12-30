@@ -15,6 +15,15 @@ App gratuita da usare prima di incollare un testo in Claude, ChatGPT, Gemini o u
 - **Prompt**: aiuta a scrivere richieste chiare, con sei modelli pronti.
 - **Il caso del prompt nascosto**: una mini-indagine in tre indizi, ispirata al commissario Luc Morel.
 
+## Come funziona
+
+Scudo Prompt **non è un'IA**: è un programma che gira nel browser.
+
+1. Incolla il testo vero in Scudo Prompt. Resta sul tuo dispositivo.
+2. Copia il testo protetto e incollalo tu in Claude, ChatGPT o Gemini.
+3. Riporta la risposta dell'IA in Scudo Prompt.
+4. Copia la risposta completa, con i dati veri al loro posto.
+
 ## Privacy
 
 Il testo viene elaborato nel browser e non viene inviato. Non ci sono account, statistiche o librerie esterne. La regola `connect-src 'none'` in `index.html` impedisce alla pagina di aprire connessioni per trasmettere dati.

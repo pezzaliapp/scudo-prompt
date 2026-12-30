@@ -38,15 +38,28 @@
 
 <section id="v-nascondi" class="view">
   <h1>Copri i dati. <span class="mark">Poi chiedi all’IA.</span></h1>
-  <p class="lead">Incolla un testo: nomi, contatti e codici diventano segnaposto. Quando l’IA risponde, li rimetti al loro posto.</p>
+  <p class="lead">Prepara qui il testo, prima di darlo a Claude, ChatGPT o Gemini. L’IA riceve solo la versione con i dati coperti.</p>
+  <div class="how">
+    <p><strong>Questa app non è un’IA e non invia nulla.</strong> Quello che scrivi resta sul tuo dispositivo.</p>
+    <details><summary>Come funziona, passo per passo</summary>
+      <ol>
+        <li><strong>Incolla qui il testo vero.</strong> Lo legge solo questa pagina, nel tuo browser.</li>
+        <li><strong>Copia il testo protetto</strong> e incollalo tu nella tua IA. Al posto di “Giulia Ferrari” leggerà [NOME_1].</li>
+        <li><strong>Riporta qui la risposta dell’IA.</strong></li>
+        <li><strong>Copia la risposta completa,</strong> con i dati veri di nuovo al loro posto.</li>
+      </ol>
+      <p><strong>Vuoi una prova?</strong> Con la pagina già aperta, spegni internet e premi “Prova un esempio”: funziona lo stesso.</p>
+      <p><strong>L’errore da evitare:</strong> incollare il testo originale direttamente nell’IA.</p>
+    </details>
+  </div>
 
   <div class="pair">
     <div class="sheet">
-      <div class="bar"><label for="src">Il tuo testo</label><button class="link" data-act="sample">Prova un esempio</button></div>
+      <div class="bar"><label for="src">1. Il tuo testo <span class="where">resta qui</span></label><button class="link" data-act="sample">Prova un esempio</button></div>
       <textarea id="src" spellcheck="false" autocomplete="off" placeholder="Incolla qui un’email, un contratto, un messaggio…"></textarea>
     </div>
     <div class="sheet">
-      <div class="bar"><h2 id="outT">Da dare all’IA</h2><span id="count" class="count" role="status"></span></div>
+      <div class="bar"><h2 id="outT">2. Copia questo nell’IA</h2><span id="count" class="count" role="status"></span></div>
       <div id="out" class="out" tabindex="0" role="region" aria-labelledby="outT"></div>
       <div class="foot"><button class="go" data-act="copyMasked" disabled>Copia il testo protetto</button></div>
     </div>
@@ -66,14 +79,14 @@
   </div>
   <div id="ignored" class="ignored" hidden></div>
 
-  <h2 class="step">Rimetti i dati nella risposta</h2>
+  <h2 class="step">Quando l’IA ha risposto</h2>
   <div class="pair">
     <div class="sheet">
-      <div class="bar"><label for="ans">Risposta dell’IA</label></div>
+      <div class="bar"><label for="ans">3. Incolla la risposta dell’IA</label></div>
       <textarea id="ans" spellcheck="false" autocomplete="off" placeholder="Incolla qui la risposta con i segnaposto, per esempio [NOME_1]"></textarea>
     </div>
     <div class="sheet">
-      <div class="bar"><h2 id="resT">Risposta completa</h2></div>
+      <div class="bar"><h2 id="resT">4. Risposta con i dati veri <span class="where">resta qui</span></h2></div>
       <div id="res" class="out" tabindex="0" role="region" aria-labelledby="resT"></div>
       <p id="resNote" class="hint pad" role="status"></p>
       <div class="foot"><button class="go" data-act="copyRestored" disabled>Copia la risposta</button></div>
@@ -84,7 +97,7 @@
 
 <section id="v-controlla" class="view" hidden>
   <h1>C’è un ordine <span class="mark">nascosto?</span></h1>
-  <p class="lead">Email, pagine web e documenti possono contenere istruzioni scritte per l’IA e non per te. Controllali prima di farli leggere.</p>
+  <p class="lead">Email, pagine web e documenti possono contenere istruzioni scritte per l’IA e non per te. Controllali prima di farli leggere. Anche questo controllo avviene sul tuo dispositivo, senza usare un’IA.</p>
   <div class="pair">
     <div class="sheet">
       <div class="bar"><label for="scan">Testo da controllare</label><button class="link" data-act="scanSample">Prova un esempio</button></div>
@@ -102,7 +115,7 @@
 
 <section id="v-prompt" class="view" hidden>
   <h1>Una richiesta chiara, <span class="mark">una risposta utile.</span></h1>
-  <p class="lead">Scegli un modello o parti da zero. Il prompt funziona con Claude, ChatGPT, Gemini e altri assistenti.</p>
+  <p class="lead">Scegli un modello o parti da zero. Qui componi la richiesta: poi la copi in Claude, ChatGPT, Gemini o un altro assistente.</p>
   <div class="models" id="models" role="group" aria-label="Modelli pronti"></div>
   <div class="pair">
     <form class="sheet form" id="pf">

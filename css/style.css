@@ -18,6 +18,8 @@ nav a[aria-current]{background:var(--ink);color:var(--bg)}
 h1{font-size:clamp(2.1rem,6.4vw,4.1rem);line-height:1.08;font-weight:800;font-stretch:80%;letter-spacing:-.015em;margin:clamp(1rem,4vw,2.75rem) 0 1rem;text-wrap:balance}
 .mark{background:var(--hi);color:var(--hi-ink);padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;display:inline-block}
 .lead{font-size:1.12rem;max-width:40rem;margin:0 0 1.75rem;color:var(--dim)}
+.how{border-left:6px solid var(--hi);padding:.1rem 0 .1rem 1rem;margin:0 0 1.5rem;max-width:44rem}.how p{margin:.3rem 0}.how summary{padding:.45rem 0}.how ol{margin:.4rem 0 .8rem;padding-left:1.4rem}.how li{margin:.35rem 0}
+.where{font-weight:500;color:var(--ok);margin-left:.4rem}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .sheet{background:var(--sheet);border-radius:6px;display:flex;flex-direction:column;min-width:0}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.35rem 1rem;min-height:3.1rem;border-bottom:1px solid var(--line)}
