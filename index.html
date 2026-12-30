@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Scudo Prompt: proteggi i tuoi dati prima di usare l’IA</title>
+<meta name="description" content="App gratuita che nasconde i dati personali, trova le istruzioni nascoste e ti aiuta a scrivere prompt per Claude, ChatGPT e Gemini. Funziona nel tuo browser, anche offline.">
+<meta name="author" content="Alessandro Pezzali">
+<link rel="canonical" href="https://www.alessandropezzali.it/scudo-prompt/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Scudo Prompt: copri i dati, poi chiedi all’IA">
+<meta property="og:description" content="Gratis, senza account. Il testo resta nel tuo dispositivo.">
+<meta property="og:url" content="https://www.alessandropezzali.it/scudo-prompt/">
+<meta property="og:image" content="https://www.alessandropezzali.it/scudo-prompt/icons/anteprima.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E8EBF1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1221" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#nascondi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 6v10c0 7-5 11.5-12 14C9 27.500 4 23 4 16V6z" class="b1"/><path d="M9 11h14v4H9zM9 18h9v4H9z" class="b2"/></svg>Scudo Prompt</a>
+  <nav aria-label="Strumenti">
+    <a href="#nascondi">Nascondi</a>
+    <a href="#controlla">Controlla</a>
+    <a href="#prompt">Prompt</a>
+    <a href="#caso">Il caso</a>
+  </nav>
+</header>
+
+<main>
+<noscript><p class="note">Per funzionare, l’app ha bisogno di JavaScript.</p></noscript>
+
+<section id="v-nascondi" class="view">
+  <h1>Copri i dati. <span class="mark">Poi chiedi all’IA.</span></h1>
+  <p class="lead">Incolla un testo: nomi, contatti e codici diventano segnaposto. Quando l’IA risponde, li rimetti al loro posto.</p>
+
+  <div class="pair">
+    <div class="sheet">
+      <div class="bar"><label for="src">Il tuo testo</label><button class="link" data-act="sample">Prova un esempio</button></div>
+      <textarea id="src" spellcheck="false" autocomplete="off" placeholder="Incolla qui un’email, un contratto, un messaggio…"></textarea>
+    </div>
+    <div class="sheet">
+      <div class="bar"><h2 id="outT">Da dare all’IA</h2><span id="count" class="count" role="status"></span></div>
+      <div id="out" class="out" tabindex="0" role="region" aria-labelledby="outT"></div>
+      <div class="foot"><button class="go" data-act="copyMasked" disabled>Copia il testo protetto</button></div>
+    </div>
+  </div>
+
+  <div class="opts">
+    <div>
+      <label for="custom">Altre parole da nascondere</label>
+      <input id="custom" type="text" autocomplete="off" placeholder="Mario Rossi, Progetto Aurora">
+      <p class="hint">Separale con una virgola. L’app riconosce da sola i nomi solo dopo “Sig.”, “Dott.”, “Mi chiamo” e simili: gli altri scrivili qui.</p>
+    </div>
+    <div>
+      <label class="check"><input type="checkbox" id="keep"> Ricorda per 24 ore su questo dispositivo</label>
+      <p class="hint">Utile dal telefono, se passi a un’altra app. Non attivarlo su un computer condiviso.</p>
+      <button class="link" data-act="wipe">Cancella tutto</button>
+    </div>
+  </div>
+  <div id="ignored" class="ignored" hidden></div>
+
+  <h2 class="step">Rimetti i dati nella risposta</h2>
+  <div class="pair">
+    <div class="sheet">
+      <div class="bar"><label for="ans">Risposta dell’IA</label></div>
+      <textarea id="ans" spellcheck="false" autocomplete="off" placeholder="Incolla qui la risposta con i segnaposto, per esempio [NOME_1]"></textarea>
+    </div>
+    <div class="sheet">
+      <div class="bar"><h2 id="resT">Risposta completa</h2></div>
+      <div id="res" class="out" tabindex="0" role="region" aria-labelledby="resT"></div>
+      <p id="resNote" class="hint pad" role="status"></p>
+      <div class="foot"><button class="go" data-act="copyRestored" disabled>Copia la risposta</button></div>
+    </div>
+  </div>
+  <p class="note">Rileggi sempre prima di inviare. Scudo Prompt riduce i rischi, ma non può riconoscere ogni dato personale. Anche senza nomi, un testo può far capire di chi si parla.</p>
+</section>
+
+<section id="v-controlla" class="view" hidden>
+  <h1>C’è un ordine <span class="mark">nascosto?</span></h1>
+  <p class="lead">Email, pagine web e documenti possono contenere istruzioni scritte per l’IA e non per te. Controllali prima di farli leggere.</p>
+  <div class="pair">
+    <div class="sheet">
+      <div class="bar"><label for="scan">Testo da controllare</label><button class="link" data-act="scanSample">Prova un esempio</button></div>
+      <textarea id="scan" spellcheck="false" autocomplete="off" placeholder="Incolla qui il testo ricevuto…"></textarea>
+      <div class="foot"><label class="file">Apri un file<input type="file" id="file" accept=".txt,.md,.html,.htm,.csv,.eml,.json,.xml,text/*"></label><span class="hint">Solo file di testo. Da PDF e Word, copia e incolla.</span></div>
+    </div>
+    <div class="sheet">
+      <div class="bar"><h2>Esito</h2></div>
+      <div id="report" class="report" aria-live="polite"></div>
+      <div class="foot"><button class="go" data-act="copyClean" disabled>Copia senza caratteri invisibili</button></div>
+    </div>
+  </div>
+  <p class="note">“Nessun segnale” non vuol dire “sicuro”: chi attacca può usare parole che l’app non conosce. Non lasciare che un’IA invii messaggi o faccia pagamenti senza la tua conferma.</p>
+</section>
+
+<section id="v-prompt" class="view" hidden>
+  <h1>Una richiesta chiara, <span class="mark">una risposta utile.</span></h1>
+  <p class="lead">Scegli un modello o parti da zero. Il prompt funziona con Claude, ChatGPT, Gemini e altri assistenti.</p>
+  <div class="models" id="models" role="group" aria-label="Modelli pronti"></div>
+  <div class="pair">
+    <form class="sheet form" id="pf">
+      <label for="p-ruolo">Ruolo</label><input id="p-ruolo" name="ruolo" autocomplete="off" placeholder="un esperto di assistenza clienti">
+      <label for="p-contesto">Contesto</label><textarea id="p-contesto" name="contesto" rows="2" placeholder="Chi sei, per chi è, cosa è già successo"></textarea>
+      <label for="p-compito">Compito</label><textarea id="p-compito" name="compito" rows="3" placeholder="Che cosa deve fare l’IA, con un verbo preciso"></textarea>
+      <label for="p-vincoli">Regole da rispettare</label><textarea id="p-vincoli" name="vincoli" rows="2" placeholder="Tono, lunghezza, cose da evitare"></textarea>
+      <label for="p-formato">Formato della risposta</label><textarea id="p-formato" name="formato" rows="2" placeholder="Elenco, tabella, email pronta…"></textarea>
+      <details><summary>Aggiungi un esempio o un testo da analizzare</summary>
+        <label for="p-esempio">Esempio di risultato</label><textarea id="p-esempio" name="esempio" rows="3"></textarea>
+        <label for="p-materiale">Testo da analizzare</label><textarea id="p-materiale" name="materiale" rows="4"></textarea>
+        <p class="hint">Verrà separato dalle tue istruzioni, così è più difficile che l’IA obbedisca a ciò che contiene.</p>
+      </details>
+      <label class="check"><input type="checkbox" name="chiedi" checked> Chiedi se manca un’informazione</label>
+      <label class="check"><input type="checkbox" name="verifica" checked> Ammetti i dubbi, non inventare</label>
+    </form>
+    <div class="sheet">
+      <div class="bar"><h2 id="ppT">Il tuo prompt</h2><button class="link" data-act="clearPrompt">Svuota</button></div>
+      <div id="pout" class="out" tabindex="0" role="region" aria-labelledby="ppT"></div>
+      <p id="tips" class="hint pad"></p>
+      <div class="foot"><button class="go" data-act="copyPrompt" disabled>Copia il prompt</button><button class="alt" data-act="toShield" disabled>Nascondi i dati</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-caso" class="view" hidden>
+  <h1>Il caso del <span class="mark">prompt nascosto</span></h1>
+  <p class="lead">Un’indagine in tre indizi, ispirata al commissario Luc Morel.</p>
+  <ol class="clues" id="clues" aria-label="Avanzamento"><li>La lettera</li><li>Il foglio vuoto</li><li>La mossa finale</li></ol>
+  <div id="case" class="case"></div>
+</section>
+</main>
+
+<footer>
+  <p><strong>Il testo resta nel tuo dispositivo.</strong> Nessun account, nessuna statistica, nessun invio: il codice è pubblico e puoi <a href="https://github.com/pezzaliapp/scudo-prompt">controllarlo su GitHub</a>.</p>
+  <p>Un regalo di <a href="https://www.alessandropezzali.it/">Alessandro Pezzali</a> a chi legge, prova e resta curioso. Buon 2027.</p>
+  <p class="small">Progetto indipendente, non collegato ad Anthropic, OpenAI o Google. <button class="link" id="install" hidden>Installa l’app</button></p>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
